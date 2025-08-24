@@ -2,16 +2,29 @@ import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
 
-// Replace with your images
+// ✅ Optimized Images
 import img1 from "../assets/im.jpg";
 import img2 from "../assets/mrrge.jpg";
 import img3 from "../assets/marriage.png";
+
+// Preload images function
+const preloadImages = (images) => {
+  images.forEach((src) => {
+    const img = new Image();
+    img.src = src;
+  });
+};
 
 const images = [img1, img2, img3];
 
 const Hero = () => {
   const [index, setIndex] = useState(0);
   const [isOpen, setIsOpen] = useState(false);
+
+  // Preload images on mount
+  useEffect(() => {
+    preloadImages(images);
+  }, []);
 
   // Auto-change background every 4 seconds
   useEffect(() => {
@@ -24,7 +37,7 @@ const Hero = () => {
   return (
     <section className="relative h-[100vh] flex items-center justify-center text-center text-white overflow-hidden">
       {/* Background Slideshow */}
-      <AnimatePresence>
+      <AnimatePresence mode="wait">
         <motion.div
           key={index}
           className="absolute inset-0"
@@ -36,7 +49,7 @@ const Hero = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 1.5 }}
+          transition={{ duration: 1 }}
         />
       </AnimatePresence>
 
@@ -44,17 +57,23 @@ const Hero = () => {
       <div className="absolute inset-0 bg-black/50"></div>
 
       {/* Content */}
-      <div className="relative z-10 max-w-3xl">
-        <h1 className="text-4xl md:text-6xl font-bold mb-4">
+      <div className="relative z-10 max-w-3xl px-4">
+        <motion.h1
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1 }}
+          className="text-4xl md:text-6xl font-bold mb-6"
+        >
           We are Here to Perform <br />
           <span className="text-orange-500">All Rituals for You</span>
-        </h1>
-        <button
+        </motion.h1>
+        <motion.button
           onClick={() => setIsOpen(true)}
+          whileHover={{ scale: 1.05 }}
           className="bg-orange-500 hover:bg-orange-600 px-6 py-3 rounded-lg font-semibold shadow-lg"
         >
           Enquire Now
-        </button>
+        </motion.button>
       </div>
 
       {/* Modal */}
@@ -87,62 +106,37 @@ const Hero = () => {
               {/* Form */}
               <div className="p-6">
                 <form className="space-y-5">
-                  <div>
-                    <label className="block text-sm font-medium mb-1">
-                      Name
-                    </label>
-                    <input
-                      type="text"
-                      className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-orange-500 focus:outline-none"
-                      required
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-sm font-medium mb-1">
-                      Email
-                    </label>
-                    <input
-                      type="email"
-                      className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-orange-500 focus:outline-none"
-                      required
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-sm font-medium mb-1">
-                      Phone
-                    </label>
-                    <input
-                      type="tel"
-                      className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-orange-500 focus:outline-none"
-                      required
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-sm font-medium mb-1">
-                      Event Type
-                    </label>
-                    <select className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-orange-500 focus:outline-none">
-                      <option>Wedding</option>
-                      <option>Housewarming</option>
-                      <option>Naming Ceremony</option>
-                      <option>Puja</option>
-                      <option>Other</option>
-                    </select>
-                  </div>
-
-                  <div>
-                    <label className="block text-sm font-medium mb-1">
-                      Message
-                    </label>
-                    <textarea
-                      rows="3"
-                      className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-orange-500 focus:outline-none"
-                    ></textarea>
-                  </div>
-
+                  <input
+                    type="text"
+                    placeholder="Name"
+                    className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-orange-500 focus:outline-none"
+                    required
+                  />
+                  <input
+                    type="email"
+                    placeholder="Email"
+                    className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-orange-500 focus:outline-none"
+                    required
+                  />
+                  <input
+                    type="tel"
+                    placeholder="Phone"
+                    className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-orange-500 focus:outline-none"
+                    required
+                  />
+                  <select className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-orange-500 focus:outline-none" required>
+                    <option value="">Select Event Type</option>
+                    <option>Wedding</option>
+                    <option>Housewarming</option>
+                    <option>Naming Ceremony</option>
+                    <option>Puja</option>
+                    <option>Other</option>
+                  </select>
+                  <textarea
+                    rows="3"
+                    placeholder="Message"
+                    className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-orange-500 focus:outline-none"
+                  ></textarea>
                   <button
                     type="submit"
                     className="w-full bg-orange-500 hover:bg-orange-600 text-white py-3 rounded-lg font-semibold shadow-md transition"
