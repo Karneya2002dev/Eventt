@@ -29,7 +29,7 @@ const socials = [
 
 export default function SocialMediaReveal() {
   return (
-   <section className="bg-gradient-to-r from-gray-900 via-black to-gray-900 py-16 relative">
+   <section className=" py-16 relative">
 
       <div className="max-w-6xl mx-auto px-6 text-center">
         <motion.h2

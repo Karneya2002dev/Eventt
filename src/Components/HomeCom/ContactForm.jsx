@@ -21,7 +21,7 @@ const ContactForm = () => {
   };
 
   return (
-    <div className="bg-gray-100 py-12 px-6 md:px-16 lg:px-24 relative top-15">
+    <div id="contact" className="bg-gray-100 py-12 px-6 md:px-16 lg:px-24 relative top-15">
       <div className="max-w-4xl mx-auto bg-white rounded-2xl shadow-lg p-8">
         <h2 className="text-3xl font-bold text-center text-gray-800 mb-6">
           Contact Us

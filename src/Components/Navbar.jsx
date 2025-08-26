@@ -7,14 +7,19 @@ import {
   FaPhone,
   FaEnvelope,
 } from "react-icons/fa";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import gsap from "gsap";
+import { SiX } from "react-icons/si";
 
 const Navbar = () => {
   const topBarRef = useRef(null);
   const logoRef = useRef(null);
   const navLinksRef = useRef([]);
-  const [active, setActive] = useState("HOME");
   const [scrolled, setScrolled] = useState(false);
+
+  const location = useLocation();
+  const navigate = useNavigate();
+  const [active, setActive] = useState("HOME");
 
   useEffect(() => {
     // GSAP animations
@@ -44,18 +49,64 @@ const Navbar = () => {
 
     // Scroll event for background change
     const handleScroll = () => {
-      if (window.scrollY > 50) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
+      setScrolled(window.scrollY > 50);
     };
 
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const navItems = ["HOME", "SERVICES", "ABOUT US","WEDDING SERVICES", "GALLERY", "TESTIMONIALS", "CONTACT US"];
+  // Active link highlight
+  useEffect(() => {
+    if (location.pathname === "/") setActive("HOME");
+    else if (location.pathname === "/wedding-services") setActive("WEDDING SERVICES");
+    else if (location.pathname === "/gallery") setActive("GALLERY");
+  }, [location]);
+
+  // Scroll to section for static page items
+  const handleScrollTo = (id, name) => {
+    setActive(name);
+
+    if (location.pathname !== "/") {
+      // Navigate home first, then scroll after short delay
+      navigate("/");
+      setTimeout(() => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }, 300);
+    } else {
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+  };
+
+  const navItems = [
+    { name: "HOME", type: "scroll", id: "home" },
+    { name: "SERVICES", type: "scroll", id: "services" },
+    { name: "ABOUT US", type: "scroll", id: "about" },
+    { name: "WEDDING SERVICES", type: "link", path: "/wedding-services" },
+    { name: "GALLERY", type: "link", path: "/gallery" },
+    { name: "TESTIMONIALS", type: "scroll", id: "testimonials" },
+    { name: "CONTACT US", type: "scroll", id: "contact" },
+  ];
+
+  // ✅ Navbar background logic
+  const isMarriageEventsPage = location.pathname === "/wedding-services";
+  const navBgClass = isMarriageEventsPage
+    ? "bg-gradient-to-r from-pink-500 to-red-600 shadow-md" // special color for marriage events
+    : scrolled
+    ? "backdrop-blur-md shadow-md bg-white"
+    : "bg-transparent";
+
+  const navTextClass = isMarriageEventsPage
+    ? "text-white"
+    : scrolled
+    ? "text-black"
+    : "text-white";
 
   return (
     <header className="fixed top-0 w-full z-50">
@@ -67,7 +118,7 @@ const Navbar = () => {
         <div className="flex space-x-4">
           <FaFacebook />
           <FaInstagram />
-          <FaTwitter />
+         <SiX />
           <FaYoutube />
         </div>
         <div className="flex space-x-6 items-center">
@@ -81,48 +132,50 @@ const Navbar = () => {
       </div>
 
       {/* Main Nav */}
-     {/* Main Nav */}
-{/* Main Nav */}
-<nav
-  className={`flex justify-between items-center px-8 py-4 transition-all duration-300 
-    ${scrolled ? "backdrop-blur-md shadow-md bg-white" : "bg-transparent"}`}
->
-  <h1
-    ref={logoRef}
-    className={`text-2xl font-bold transition-colors duration-300 ${
-      scrolled ? "text-black" : "text-red-600"
-    }`}
-  >
- EventFlow
-  </h1>
-  <ul
-    className={`hidden md:flex space-x-8 font-semibold transition-colors duration-300 ${
-      scrolled ? "text-black" : "text-white"
-    }`}
-  >
-    {navItems.map((item, i) => (
-      <li key={i} ref={(el) => (navLinksRef.current[i] = el)}>
-        <a
-          href={
-            item === "HOME"
-              ? "/"
-              : `#${item.toLowerCase().replace(/\s+/g, "")}`
-          }
-          onClick={() => setActive(item)}
-          className={`relative pb-1 transition-colors hover:text-orange-400
-            after:absolute after:left-0 after:bottom-0 after:h-[2px] after:w-0 
-            after:bg-orange-400 after:transition-all after:duration-300
-            hover:after:w-full
-            ${active === item ? "text-orange-400 after:w-full" : ""}`}
+      <nav
+        className={`flex justify-between items-center px-8 py-4 transition-all duration-300 ${navBgClass}`}
+      >
+        <h1
+          ref={logoRef}
+          className={`text-2xl font-bold transition-colors duration-300 ${
+            isMarriageEventsPage ? "text-white" : scrolled ? "text-black" : "text-red-100"
+          }`}
         >
-          {item}
-        </a>
-      </li>
-    ))}
-  </ul>
-</nav>
-
-
+          EventFlow
+        </h1>
+        <ul
+          className={`hidden md:flex space-x-8 font-semibold transition-colors duration-300 ${navTextClass}`}
+        >
+          {navItems.map((item, i) => (
+            <li key={i} ref={(el) => (navLinksRef.current[i] = el)}>
+              {item.type === "link" ? (
+                <Link
+                  to={item.path}
+                  onClick={() => setActive(item.name)}
+                  className={`relative pb-1 transition-colors hover:text-orange-400
+                    after:absolute after:left-0 after:bottom-0 after:h-[2px] after:w-0 
+                    after:bg-orange-400 after:transition-all after:duration-300
+                    hover:after:w-full
+                    ${active === item.name ? "text-orange-400 after:w-full" : ""}`}
+                >
+                  {item.name}
+                </Link>
+              ) : (
+                <button
+                  onClick={() => handleScrollTo(item.id, item.name)}
+                  className={`relative pb-1 transition-colors hover:text-orange-400
+                    after:absolute after:left-0 after:bottom-0 after:h-[2px] after:w-0 
+                    after:bg-orange-400 after:transition-all after:duration-300
+                    hover:after:w-full
+                    ${active === item.name ? "text-orange-400 after:w-full" : ""}`}
+                >
+                  {item.name}
+                </button>
+              )}
+            </li>
+          ))}
+        </ul>
+      </nav>
     </header>
   );
 };

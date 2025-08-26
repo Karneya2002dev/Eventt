@@ -1,10 +1,11 @@
 import React from "react";
 import { MapPin, Mail, Phone, Clock } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa"; // ✅ Import WhatsApp icon
+import SocialMediaReveal from "../SocialMedia";
 
 const Contact = () => {
   return (
-    <section id="contactus" className="relative py-16 px-6 bg-gradient-to-r from-black via-gray-900 to-black text-white">
+    <section id="contact" className="relative py-16 px-6 bg-gradient-to-r from-black via-gray-900 to-black text-white">
       <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
         
         {/* Left Side - Contact Info */}
@@ -85,6 +86,7 @@ const Contact = () => {
           </button>
         </form>
       </div>
+      <SocialMediaReveal />
     </section>
   );
 };

@@ -1,20 +1,13 @@
 // Gallery.jsx
 import React, { useEffect, useRef } from "react";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay, Navigation, Pagination } from "swiper/modules";
-import "swiper/css";
-import "swiper/css/navigation";
-import "swiper/css/pagination";
-
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-// ✅ Import images properly
 import img1 from "../assets/engagement.png";
-import img2 from "../assets/engagement.png";
-import img3 from "../assets/engagement.png";
-import img4 from "../assets/engagement.png";
-import img5 from "../assets/engagement.png";
+import img2 from "../assets/im.jpg";
+import img3 from "../assets/mrrge.jpg";
+import img4 from "../assets/Reception.jpeg";
+import img5 from "../assets/marriage.png";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -35,7 +28,7 @@ const Gallery = () => {
         },
       });
 
-      // Animate each Swiper image
+      // Animate each image
       gsap.utils.toArray(".gallery-img").forEach((img, i) => {
         gsap.from(img, {
           scale: 0.9,
@@ -54,48 +47,37 @@ const Gallery = () => {
     return () => ctx.revert(); // cleanup
   }, []);
 
-  const images = [img1, img2, img3, img4, img5];
+  const images = [
+    img1, img2, img3, img4, img5,
+    img1, img2, img3, img4, img5, // duplicate for demo
+    img1, img2, img3, img4, img5,
+  ];
 
   return (
     <section
       ref={sectionRef}
       id="gallery"
-      className="relative top-10 py-12 px-6 bg-black text-center"
+      className="relative top-8 py-12 px-6 bg-black text-center"
     >
       <h2 className="gallery-title text-3xl font-bold mb-8 text-white">
         Gallery
       </h2>
 
-      <Swiper
-        modules={[Autoplay, Navigation, Pagination]}
-        spaceBetween={20}
-        slidesPerView={1}
-        navigation
-        pagination={{ clickable: true }}
-        autoplay={{
-          delay: 3000,
-          disableOnInteraction: false,
-          pauseOnMouseEnter: true,
-        }}
-        breakpoints={{
-          640: { slidesPerView: 1 },
-          768: { slidesPerView: 2 },
-          1024: { slidesPerView: 3 },
-        }}
-        className="max-w-6xl mx-auto"
-      >
+      {/* ✅ Image Grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
         {images.map((img, i) => (
-          <SwiperSlide key={i}>
-            <div className="overflow-hidden rounded-2xl shadow-lg group">
-              <img
-                src={img}
-                alt={`Gallery ${i + 1}`}
-                className="gallery-img w-full h-64 object-cover transform group-hover:scale-110 transition duration-500"
-              />
-            </div>
-          </SwiperSlide>
+          <div
+            key={i}
+            className="overflow-hidden rounded-2xl shadow-lg group"
+          >
+            <img
+              src={img}
+              alt={`Gallery ${i + 1}`}
+              className="gallery-img w-full h-64 object-cover transform group-hover:scale-110 transition duration-500"
+            />
+          </div>
         ))}
-      </Swiper>
+      </div>
     </section>
   );
 };

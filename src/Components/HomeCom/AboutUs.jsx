@@ -31,7 +31,7 @@ const values = [
 
 const AboutUs = () => {
   return (
-    <div  id="aboutus" className="relative min-h-screen text-gray-800 overflow-hidden">
+    <div  id="about" className="relative min-h-screen text-gray-800 overflow-hidden">
       {/* 🔥 Background Video */}
       <video
         autoPlay
